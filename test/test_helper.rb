@@ -46,6 +46,28 @@ end
 require 'action_dispatch/system_test_case'
 Capybara.app = HomeOutOfReach.new(Capybara.app)
 
+# Chrome 158 rejects the "*" origin that Capybara 3.40's Chrome reset! passes to
+# Storage.clearDataForOrigin, so every system test errors in teardown
+# (https://github.com/teamcapybara/capybara/issues/2865). When Chrome rejects it, clear the
+# cookies of every origin and the local storage of the test server's origin instead.
+# Remove this once a Capybara release fixes reset!.
+require 'capybara/selenium/driver'
+module ChromeResetWithoutWildcardOrigin
+  private
+
+  def execute_cdp(cmd, params = {})
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError
+    raise unless cmd == 'Storage.clearDataForOrigin' && params[:origin] == '*'
+
+    super('Network.clearBrowserCookies')
+    return unless params[:storageTypes].split(',').include?('local_storage')
+
+    super(cmd, { origin: Capybara.current_session.server.base_url, storageTypes: 'local_storage' })
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetWithoutWildcardOrigin)
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers
