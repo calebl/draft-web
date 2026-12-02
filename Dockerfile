@@ -2,7 +2,7 @@
 # check=error=true
 
 # Match Ruby version from .tool-versions
-ARG RUBY_VERSION=3.3.8
+ARG RUBY_VERSION=3.3.14
 FROM ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails

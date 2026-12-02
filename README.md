@@ -23,7 +23,7 @@ they remain queued only while the page stays open.
 
 ## Running Locally
 
-Requires Ruby 3.3.8 (see `.tool-versions`; `mise install` or `asdf install`
+Requires Ruby 3.3.14 (see `.tool-versions`; `mise install` or `asdf install`
 will fetch it) and SQLite.
 
 ```sh
