@@ -10,7 +10,7 @@ Wants=network-online.target
 [Service]
 Type=simple
 EnvironmentFile=%h/.local/share/draft-web/secrets.env
-Environment=PATH=%h/.local/share/mise/installs/ruby/3.3.8/bin:/usr/local/bin:/usr/bin
+Environment=PATH=%h/.local/share/mise/installs/ruby/3.3.14/bin:/usr/local/bin:/usr/bin
 Environment=RAILS_ENV=production
 Environment=BUNDLE_DEPLOYMENT=1
 Environment="BUNDLE_WITHOUT=development:test"
