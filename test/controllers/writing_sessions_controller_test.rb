@@ -67,6 +67,23 @@ class WritingSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal 1, SavedParagraph.where(paragraph_id: 'para-1').count
   end
 
+  test 'an appended paragraph stays separate from legacy text on every render path' do
+    patch story_writing_session_url(@story, @writing_session, format: :json),
+          params: { writing_session: { text: 'Waiting until Draft opens again' }, paragraph_id: 'para-hybrid' },
+          as: :json
+    assert_response :ok
+    assert_equal 'MyText<div>Waiting until Draft opens again</div>', @writing_session.reload.text
+
+    rendered_paragraphs = '<div>MyText</div><div>Waiting until Draft opens again</div>'
+    [edit_story_writing_session_url(@story, @writing_session),
+     story_writing_session_url(@story, @writing_session),
+     story_writing_sessions_url(@story)].each do |url|
+      get url
+      assert_response :success
+      assert_includes response.body, rendered_paragraphs
+    end
+  end
+
   test 'a paragraph for a session deleted elsewhere starts a new session in the story, once' do
     @writing_session.destroy
     paragraph = { writing_session: { text: 'Written before the delete' }, paragraph_id: 'para-2' }
