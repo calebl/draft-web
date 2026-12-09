@@ -142,6 +142,25 @@ class UnsavedParagraphsSystemTest < ActionDispatch::SystemTestCase
     assert_equal '<div>Kept after the delete</div>', story.writing_sessions.last.text
   end
 
+  test 'A paragraph with angle brackets shows as typed while waiting and after save and reload' do
+    session = writing_sessions(:one)
+    session.update!(text: '<div>An opening line.</div>', word_count: 3)
+    path = edit_story_writing_session_path(stories(:one), session)
+    visit path
+
+    go_offline
+    find('#composer').send_keys('Note <make it a link> here', :enter)
+    assert_selector '.text .unsaved', text: 'Note <make it a link> here'
+
+    go_online
+    assert_no_selector '.unsaved'
+    assert_equal '<div>An opening line.</div><div>Note <make it a link> here</div>', session.reload.text
+
+    visit path
+    assert_equal ['An opening line.', 'Note <make it a link> here'],
+                 all('#session-text > div').map(&:text)
+  end
+
   private
 
   def go_offline

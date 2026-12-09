@@ -17,7 +17,7 @@
       <div class='text-container'>
         <div class="text" data-target="compose.textView">
           <turbo-frame id="session-text" data-target="compose.savedText">
-            <%= session.text.present? ? session.text.html_safe : '' %>
+            <%= session_paragraphs(session.text) %>
           </turbo-frame>
           <%# Paragraphs still on the phone, waiting for home to confirm them saved. %>
           <div class="unsaved-paragraphs" data-target="compose.unsaved"></div>
