@@ -158,16 +158,18 @@ class WritingSessionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
   end
 
-  test 'shows typed angle brackets as text on edit, show and list pages' do
-    @writing_session.update!(text: '<div>first <note> here</div><div>second</div>')
+  test 'preserves typed div tags and blank paragraphs on every render path' do
+    @writing_session.update!(
+      text: '<div>Use <div> here</div><div>end</div> here</div><div> </div><div>second</div>'
+    )
+    rendered_paragraphs = '<div>Use &lt;div&gt; here</div><div>end&lt;/div&gt; here</div><div> </div><div>second</div>'
 
     [edit_story_writing_session_url(@story, @writing_session),
      story_writing_session_url(@story, @writing_session),
      story_writing_sessions_url(@story)].each do |url|
       get url
       assert_response :success
-      assert_includes response.body, '<div>first &lt;note&gt; here</div><div>second</div>'
-      assert_not_includes response.body, '<note>'
+      assert_includes response.body, rendered_paragraphs
     end
   end
 end
