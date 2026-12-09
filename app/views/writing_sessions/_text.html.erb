@@ -3,7 +3,7 @@
      data-text-target="container"
 >
   <div class="text" data-text-target="text">
-    <%= text.present? ? text.html_safe : '' %>
+    <%= session_paragraphs(text) %>
   </div>
   <button class="copy-button" data-text-target="copy" data-action="click->text#copy" href="">
     <%= icon 'copy' %>&nbsp;<span data-text-target="copied">text copied!</span>
