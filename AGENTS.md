@@ -4,7 +4,7 @@ Draft is a Rails 8 + SQLite app: a peaceful, distraction-free place to write rou
 
 ## Commands
 
-Use the Ruby pinned in `.tool-versions`: run `mise install`, check that `mise exec -- ruby -v` matches it, and prefix Ruby/Bundler/Rails commands with `mise exec --`; if `bundle` still resolves to the system Ruby, invoke it as `mise exec -- ruby -S bundle`.
+Use the Ruby pinned in `.tool-versions`: run `mise install` and check that `mise exec -- ruby -v` matches it. Run Rails commands as `mise exec -- ruby bin/rails …` because the `bin/rails` shebang may select the system Ruby; if `bundle` does too, invoke it as `mise exec -- ruby -S bundle`.
 
 - Install: `bundle install`
 - Run locally: `bin/dev`
