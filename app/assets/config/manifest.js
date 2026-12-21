@@ -9,3 +9,4 @@
 //= link pocket_kit/vendor/rrweb-player-2.1.7.css
 //= link pocket_kit/replay_viewer.js
 //= link pocket_kit/replay.css
+//= link pocket_kit/viewport.js
