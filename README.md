@@ -115,6 +115,11 @@ ratio, home screen app, color scheme) when it reported them. Exit status 0 or 3 
 submissions per minute. When the variable is unset, the button is hidden and the endpoint
 returns 404.
 
+On the owner's machine, Draft points this at Infinitary through pocket-kit's `pocket-relay`:
+`DRAFT_FEEDBACK_COMMAND="/home/you/.local/bin/pocket-relay say --app draft --project DRFT"` (use the
+full path; the command is not run through a shell). Draft serves one person with no sign-in,
+so feedback goes as the owner's words. Replies show only in Infinitary.
+
 ## Session replay
 
 Session replay is enabled for feedback notes and page errors. Pocket-kit keeps about the
@@ -135,7 +140,10 @@ uncaught page errors, and unhandled promise rejections. Each report runs the com
 starting `Draft error (source: ...)`. Repeats of the same error within ten minutes are
 counted rather than run again; the next occurrence after that window carries the count.
 The page posts errors only to Draft, and Draft hands reports only to this local command, so
-nothing leaves the machine. When the variable is unset, nothing is reported.
+nothing leaves the machine. When the variable is unset, nothing is reported. To send reports to
+Infinitary as notes, set it to
+`/home/you/.local/bin/pocket-relay note --app draft --source draft-web`
+(with your own home folder).
 
 ## Running behind tailscale serve
 
